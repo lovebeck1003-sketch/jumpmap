@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점프맵</title>
+<meta name="description" content="끝없이 위로 올라가는 3D 점프맵">
+<style>
+  * { margin:0; box-sizing:border-box; }
+  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:24px;
+    text-align:center; color:#fff; background:linear-gradient(#16294d, #5b86b4); font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif; word-break:keep-all; }
+  h1 { font-size:clamp(44px, 10vw, 76px); }
+  p { font-size:18px; line-height:1.6; }
+  a.go { width:min(320px, 100%); padding:17px; border-radius:10px; background:#fff; color:#16294d; font-size:19px; font-weight:bold; text-decoration:none; }
+  a.go.alt { background:transparent; color:#fff; border:2px solid #fff; }
+</style>
+</head>
+<body>
+  <h1>점프맵</h1>
+  <p>정상이 없다! 끝없이 위로, 얼마나 높이 갈 수 있을까?</p>
+  <a class="go" id="pc" href="./pc.html">PC로 하기</a>
+  <a class="go alt" id="mo" href="./mobile.html">휴대폰으로 하기</a>
+  <script>
+    // 휴대폰·태블릿이면 모바일 버튼을 위로 올리고 강조
+    if (matchMedia('(pointer: coarse)').matches) {
+      const pc = document.getElementById('pc'), mo = document.getElementById('mo');
+      pc.before(mo); mo.classList.remove('alt'); pc.classList.add('alt');
+    }
+  </script>
+</body>
+</html>
